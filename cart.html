@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="assets/icons/logo-icon.png">`n    <title>Shopping Bag | Smart Fashion Studio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap-grid.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css?v=2033">
+    <link rel="stylesheet" href="css/layout.css?v=2033">
+    <link rel="stylesheet" href="css/components.css?v=2033">
+    <link rel="stylesheet" href="css/shop.css?v=2033">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <!-- Material Symbols Rounded -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <style>
+        .cart-item {
+            display: flex;
+            gap: 16px;
+            padding: 16px;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            margin-bottom: 16px;
+            background: var(--card-bg);
+            /* Fixed: Dynamic BG */
+            color: var(--text-main);
+        }
+
+        .cart-img {
+            width: 100px;
+            height: 120px;
+            object-fit: cover;
+        }
+
+        .cart-details {
+            flex: 1;
+        }
+
+        .cart-price-box {
+            background: var(--card-bg);
+            /* Fixed: Dynamic BG */
+            padding: 24px;
+            border-radius: 8px;
+            border: 1px solid var(--border-light);
+            color: var(--text-main);
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .price-total {
+            border-top: 1px dashed var(--border-light);
+            padding-top: 12px;
+            font-weight: 700;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+    <header id="main-header" class="header-glass"></header>
+
+    <main class="container-custom" style="padding-top: 100px;">
+        <h2 class="section-title" style="font-size: 24px;">Shopping Bag</h2>
+
+        <div class="row" id="cart-container">
+            <!-- Left Side: Items -->
+            <div class="col-lg-8" id="cart-items">
+                <!-- Injected JS -->
+                <div class="text-center p-5">Loading Cart...</div>
+            </div>
+
+            <!-- Right Side: Price Details -->
+            <div class="col-lg-4">
+                <div class="cart-price-box">
+                    <div class="coupon-input-group">
+                        <input type="text" id="coupon-code" placeholder="Enter Coupon Code" class="form-control">
+                        <button class="btn btn-outline-primary" onclick="handleCoupon()"
+                            style="border: 1px solid var(--secondary); color: var(--secondary); background: transparent; padding: 0 20px; border-radius: 6px;">APPLY</button>
+                    </div>
+
+                    <h4 style="font-size: 14px; text-transform: uppercase; font-weight: 700; margin-bottom: 20px;">Price
+                        Details</h4>
+                    <div class="price-row">
+                        <span>Total MRP</span>
+                        <span id="summ-subtotal">₹0</span>
+                    </div>
+                    <div class="price-row">
+                        <span>Discount on MRP</span>
+                        <span class="text-success" id="summ-discount">-₹0</span>
+                    </div>
+                    <div class="price-row">
+                        <span>Platform Fee</span>
+                        <span class="text-success">FREE</span>
+                    </div>
+                    <div class="price-row price-total">
+                        <span>Total Amount</span>
+                        <span id="summ-total">₹0</span>
+                    </div>
+
+                    <button class="btn btn-primary w-100 mt-4" onclick="window.location.href='checkout.html'">Place
+                        Order</button>
+                    <div class="text-center mt-2" style="font-size: 12px; color: var(--text-muted);">
+                        Safe & Secure Payments
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/utils.js?v=2033"></script>
+    <script src="js/cart.js?v=2033"></script>
+    <script>
+        const renderCart = () => {
+            const cart = window.getCart();
+            const container = document.querySelector('#cart-items');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center p-5" style="background:var(--card-bg); border-radius:8px; border: 1px solid var(--border-light);">
+                        <h3>Hey, it feels so light!</h3>
+                        <p class="text-muted mb-4">There is nothing in your bag. Let's add some items.</p>
+                        <a href="products.html" class="btn btn-outline">Start Shopping</a>
+                    </div>
+                 `;
+                document.querySelector('.cart-price-box').style.display = 'none';
+                return;
+            }
+
+            document.querySelector('.cart-price-box').style.display = 'block';
+
+            container.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <img src="${item.image}" alt="${item.name}" class="cart-img">
+                    <div class="cart-details">
+                        <div style="font-weight:700; font-size:14px;">${item.brand}</div>
+                        <div style="font-size:14px; margin-bottom:4px;">${item.name}</div>
+                        <div style="font-size:12px; background: rgba(0,0,0,0.05); display:inline-block; padding:2px 6px; border-radius:4px; margin-bottom:8px;">Size: ${item.selectedSize}</div>
+                        
+                        <div class="d-flex align-items-center gap-3 mb-2">
+                             <div style="font-weight:700;">${window.formatPrice(item.price)}</div>
+                             ${item.discount > 0 ? `<div class="text-danger" style="font-size:12px;">${item.discount}% OFF</div>` : ''}
+                        </div>
+
+                        <div class="d-flex align-items-center gap-3">
+                             <div class="d-flex align-items-center border rounded p-1" style="border-color: var(--border-light) !important;">
+                                <button onclick="changeQty(${item.id}, '${item.selectedSize}', -1)" style="border:none; background:transparent; padding:0 8px; color:var(--text-main);">-</button>
+                                <span style="font-size:14px; padding:0 4px;">${item.quantity}</span>
+                                <button onclick="changeQty(${item.id}, '${item.selectedSize}', 1)" style="border:none; background:transparent; padding:0 8px; color:var(--text-main);">+</button>
+                             </div>
+                             <button onclick="removeItem(${item.id}, '${item.selectedSize}')" style="border:none; background:none; font-size:12px; font-weight:600; color:var(--text-main);">Remove</button>
+                        </div>
+                    </div>
+                </div>
+             `).join('');
+
+            // Update Totals
+            const totals = window.getCartTotals();
+            document.querySelector('#summ-subtotal').innerText = window.formatPrice(totals.subtotal);
+            document.querySelector('#summ-total').innerText = window.formatPrice(totals.total);
+
+            // Update Discount UI
+            const discountElem = document.querySelector('#summ-discount');
+            if (totals.discount > 0) {
+                discountElem.innerText = '- ' + window.formatPrice(totals.discount);
+                discountElem.classList.add('text-success');
+                // Disable/Change Button state if needed
+                const btn = document.querySelector('.coupon-input-group button');
+                if (btn) {
+                    btn.innerText = 'APPLIED';
+                    btn.disabled = true;
+                    document.getElementById('coupon-code').value = 'NEW2026';
+                    document.getElementById('coupon-code').disabled = true;
+                }
+            } else {
+                discountElem.innerText = '- ₹0';
+            }
+        };
+
+        // Global Handlers for HTML Buttons
+        window.handleCoupon = () => {
+            const code = document.getElementById('coupon-code').value;
+            if (!code) {
+                alert('Please enter a code');
+                return;
+            }
+            window.applyCoupon(code);
+        };
+
+        window.changeQty = (id, size, change) => {
+            window.updateQuantity(id, size, change);
+        };
+
+        window.removeItem = (id, size) => {
+            window.removeFromCart(id, size);
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            window.initApp();
+            renderCart();
+
+            // Re-render on updates
+            window.addEventListener('cart-updated', renderCart);
+        });
+    </script>
+</body>
+
+</html>
+
+
+
+
+
+
+

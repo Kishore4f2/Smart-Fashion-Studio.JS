@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><link rel="icon" type="image/png" href="assets/icons/logo-icon.png">`n    <title>Check Specifics</title><style>body {
+    font-family: sans-serif;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.card {
+    border: 1px solid #ccc;
+    padding: 5px;
+    width: 150px;
+}
+
+img {
+    width: 100%;
+    height: auto;
+}
+
+.id {
+    font-weight: bold;
+    text-align: center;
+    display: block;
+}
+
+</style></head><body><h1>Potential Women's Mixup (189-199)</h1>
+ <div id="women"></div><h1>Potential Kids Mixup (225-235)</h1><div id="kids"></div><script>function render(start, end, containerId) {
+    const container=document.getElementById(containerId);
+
+    for (let i=start; i <=end; i +=2) {
+        const div=document.createElement('div');
+        div.className='card';
+
+        div.innerHTML=` <span class="id">ID: $ {
+            i
+        }
+
+        </span><img src="assets/images/product_${i}.jpg" loading="lazy">`;
+        container.appendChild(div);
+    }
+}
+
+render(189, 199, 'women');
+render(225, 235, 'kids');
+</script></body></html>
+
+
+
+
+
+
+

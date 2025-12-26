@@ -1,0 +1,173 @@
+/* Shop Pages (PLP & PDP) */
+
+/* Filter Sidebar */
+.filter-sidebar {
+    background: var(--card-bg);
+    padding: 24px;
+    border-right: 1px solid var(--border-light);
+    height: 100%;
+}
+
+.filter-group {
+    margin-bottom: 24px;
+}
+
+.filter-title {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    color: var(--text-main);
+}
+
+.filter-option {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.filter-option input {
+    margin-right: 10px;
+    accent-color: var(--secondary);
+}
+
+/* Product Product Details */
+.pdp-container {
+    padding-top: 40px;
+}
+
+.gallery-container {
+    display: flex;
+    gap: 16px;
+}
+
+.thumbnails {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 80px;
+}
+
+.thumbnail {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    cursor: pointer;
+    border: 1px solid transparent;
+    opacity: 0.7;
+    transition: all 0.2s;
+}
+
+.thumbnail:hover,
+.thumbnail.active {
+    opacity: 1;
+    border-color: var(--primary);
+}
+
+.main-image {
+    flex: 1;
+    position: relative;
+    transition: border-color 0.2s;
+    background: var(--card-bg);
+    color: var(--text-main);
+}
+
+.main-image img {
+    width: 100%;
+    transform-origin: center;
+    transition: transform 0.2s ease;
+    /* For zoom */
+}
+
+.pdp-info {
+    padding-left: 40px;
+}
+
+.pdp-brand {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 4px;
+}
+
+.pdp-name {
+    font-size: 20px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+
+.pdp-price {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.pdp-meta {
+    font-size: 14px;
+    color: var(--secondary);
+    font-weight: 600;
+    margin-bottom: 24px;
+}
+
+.size-selector {
+    margin-bottom: 32px;
+}
+
+.size-options {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.size-btn {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-light);
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.size-btn:hover {
+    border-color: var(--secondary);
+    color: var(--secondary);
+}
+
+.size-btn.selected {
+    background: var(--secondary);
+    color: white;
+    border-color: var(--secondary);
+}
+
+.pdp-actions {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.btn-large {
+    padding: 16px 40px;
+    font-size: 16px;
+    flex: 1;
+}
+
+.delivery-box {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-light);
+}
+
+.delivery-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 14px;
+}

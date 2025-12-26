@@ -1,0 +1,371 @@
+/* Layout & Structure */
+
+/* Header */
+#main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    transition: background-color 0.3s ease, padding 0.3s ease;
+}
+
+.header-glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: var(--header-height);
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+    /* Critical for keeping text on one line */
+    margin-right: 40px;
+    /* Separates Logo from Home Link */
+}
+
+.logo a {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    text-transform: uppercase;
+}
+
+/* Nav Link */
+.nav-links {
+    display: flex;
+    gap: 32px;
+}
+
+.nav-link {
+    font-family: var(--font-nav);
+    font-weight: 500;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-main);
+    position: relative;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: var(--secondary);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* Actions */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    /* Internal gap between search, theme, cart */
+    margin-left: 60px;
+    /* External separation from Nav Links */
+}
+
+.action-icons {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Logo Image Styling */
+.logo img {
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    /* Ensures the icon is centered */
+    border: 2px solid var(--secondary);
+    width: 50px;
+    /* Sizing for elegance */
+    height: 50px;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    /* Glass effect */
+    backdrop-filter: blur(8px);
+    padding: 10px 20px;
+    border-radius: 30px;
+    /* Pill shape */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    width: 280px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.search-bar:focus-within {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--secondary);
+    /* Gold/Theme glow */
+    width: 340px;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.1);
+}
+
+.search-bar .material-symbols-rounded {
+    color: var(--text-main);
+    font-size: 20px;
+    margin-right: 12px;
+    opacity: 0.6;
+    transition: 0.3s;
+}
+
+.search-bar:focus-within .material-symbols-rounded {
+    opacity: 1;
+    color: var(--secondary);
+}
+
+.search-bar input {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: none;
+    font-size: 14px;
+    width: 100%;
+    color: var(--text-main);
+    /* Adaptive text color */
+}
+
+.search-bar input::placeholder {
+    color: var(--text-muted);
+    opacity: 0.7;
+}
+
+.icon-btn {
+    font-size: 22px;
+    color: var(--text-main);
+    position: relative;
+    background: none;
+    border: none;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-btn:hover {
+    color: var(--secondary);
+}
+
+#cart-count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: var(--secondary);
+    color: white;
+    font-size: 10px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.btn-login {
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 20px;
+    border: 1px solid var(--text-main);
+    border-radius: 4px;
+}
+
+.btn-login:hover {
+    background: var(--text-main);
+    color: white;
+}
+
+/* Main Content Padding for Fixed Header */
+main {
+    padding-top: var(--header-height);
+    padding-bottom: 60px;
+    min-height: 80vh;
+}
+
+/* Footer */
+#main-footer {
+    background: var(--text-main);
+    /* Black */
+    color: white;
+    padding: 60px 0 20px;
+    margin-top: auto;
+}
+
+/* --- RESPONSIVE DESIGN --- */
+
+/* Tablet & Mobile */
+@media (max-width: 991px) {
+    .nav-links {
+        display: none;
+        /* Hidden by default */
+    }
+
+    /* Mobile Menu Active State */
+    .nav-links.active {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: var(--header-height);
+        left: 0;
+        width: 100%;
+        background: var(--card-bg);
+        /* Adapt to theme */
+        padding: 20px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        border-bottom: 1px solid var(--border-light);
+        gap: 16px;
+    }
+
+    .nav-links.active .nav-link {
+        font-size: 16px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border-light);
+        width: 100%;
+    }
+
+    /* Logo Scaling */
+    .logo a {
+        font-size: 20px !important;
+    }
+
+    /* Grid Adjustments */
+    .col-lg-3 {
+        width: 50% !important;
+        /* 2 items per row on tablet */
+    }
+}
+
+/* Mobile Only */
+@media (max-width: 768px) {
+
+    /* Header Adjustments */
+    .nav-container {
+        padding: 0 16px;
+    }
+
+    /* Mobile Search Visibility Fix */
+    .mobile-search {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--card-bg);
+        /* Adapts to theme */
+        padding: 16px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        border-top: 1px solid var(--border-light);
+        z-index: 999;
+    }
+
+    .mobile-search input {
+        width: 100%;
+        padding: 12px 16px;
+        border-radius: 8px;
+        border: 1px solid var(--border-light);
+        background: var(--bg-main);
+        color: var(--text-main);
+        font-size: 16px;
+        /* Prevents zoom on iOS */
+        outline: none;
+    }
+
+    .mobile-search input:focus {
+        border-color: var(--secondary);
+        box-shadow: 0 0 0 2px rgba(255, 63, 108, 0.1);
+    }
+
+    .logo a {
+        font-size: 18px !important;
+    }
+
+    .logo img {
+        width: 32px !important;
+        height: 32px !important;
+    }
+
+    .nav-actions {
+        gap: 12px;
+    }
+
+    /* Hide text labels in nav actions on mobile */
+    .btn-login {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+
+    /* Hero/Banner Text Scaling */
+    .hero-title {
+        font-size: 32px !important;
+        /* Smaller from default 48px+ */
+    }
+
+    .hero-subtitle {
+        font-size: 16px !important;
+    }
+
+    /* Product Grid: 2 per row is standard for mobile e-commerce, but can do 1 if very narrow */
+    .col-lg-3,
+    .col-md-3,
+    .col-sm-6 {
+        width: 50% !important;
+        padding: 4px !important;
+        /* Tighter spacing */
+    }
+
+    /* Product Card adjustments for small space */
+    .product-info {
+        padding: 8px 2px;
+    }
+
+    .product-brand {
+        font-size: 13px;
+    }
+
+    .product-price-box {
+        flex-wrap: wrap;
+        font-size: 13px;
+    }
+
+    /* Footer Stacking */
+    .premium-footer .row {
+        text-align: left;
+    }
+
+    .premium-footer .col-6 {
+        margin-bottom: 20px;
+    }
+}
+
+/* Very Small Mobile */
+@media (max-width: 375px) {
+    .logo a {
+        font-size: 16px !important;
+    }
+
+    .hero-title {
+        font-size: 28px !important;
+    }
+}
